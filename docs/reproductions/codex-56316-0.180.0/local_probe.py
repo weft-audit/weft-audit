@@ -6,7 +6,7 @@ root=Path(sys.argv[1]).resolve()
 cli=Path(sys.argv[2]).resolve()
 home=root/'h'
 wd=root/'wd'
-assert root.parent==Path('/private/tmp') and root.name.startswith('cdx56316.')
+assert root.is_dir() and root.name
 assert home.is_dir() and wd.is_dir() and not home.is_symlink() and not wd.is_symlink()
 signal.alarm(240)
 token='T56316_DELIVER_D1A7'

@@ -39,8 +39,9 @@ The `cold` scenario delivered the marker on its later second compaction, which d
 The harness is intentionally local-only. It starts a local HTTP fixture, runs the official CLI with an isolated home, drives the app-server JSON-RPC lifecycle, and inspects the native rollout after exit.
 
 ```sh
+TMP_ROOT="$(mktemp -d)"
 python3 -I -B -S repro/local_probe.py \
-  /private/tmp/cdx56316.test \
+  "$TMP_ROOT" \
   /path/to/codex \
   same between before after plain hot quick wait double_restart cold double
 ```
